@@ -1,0 +1,77 @@
+{
+  "name": "chiron-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mesa AI - Restaurant booking agent with WhatsApp, voice calls, bookings, reviews, and Q&A capabilities",
+  "homepage": "https://github.com/drcross93/chiron-agent#readme",
+  "bugs": {
+    "url": "https://github.com/drcross93/chiron-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drcross93/chiron-agent.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "main": "next.config.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\" --names \"NEXT,API\" --prefix-colors \"cyan,magenta\"",
+    "dev:frontend": "node -e \"const fs=require('fs');try{fs.rmSync('.next/dev/lock');}catch(_){}\" && next dev",
+    "dev:backend": "cross-env NODE_ENV=development node src/server/index.js",
+    "build": "next build",
+    "start": "next start",
+    "server": "cross-env NODE_ENV=development node src/server/index.js",
+    "test:server": "node --test src/server/tests",
+    "test:ai": "node test-gemini.js",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@prisma/client": "^6.16.3",
+    "@react-three/drei": "^10.7.6",
+    "@react-three/fiber": "^9.3.0",
+    "@react-three/postprocessing": "^3.0.4",
+    "@supabase/supabase-js": "^2.48.0",
+    "axios": "^1.12.2",
+    "cookie": "^2.0.1",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.19.2",
+    "express-async-handler": "^1.2.0",
+    "framer-motion": "^12.23.22",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.540.0",
+    "next": "^16.4.3",
+    "openai": "^6.1.0",
+    "pino": "^9.4.0",
+    "pino-http": "^10.5.0",
+    "prisma": "^7.10.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "recharts": "^3.5.1",
+    "telnyx": "^4.6.0",
+    "three": "^0.180.0",
+    "uuid": "^11.0.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.53.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "26.6.5",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "tailwindcss": "^4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

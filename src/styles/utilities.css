@@ -1,0 +1,360 @@
+/* Utility Classes */
+
+/* Badges */
+.chiron-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--chiron-spacing-xs) var(--chiron-spacing-sm);
+  border-radius: var(--chiron-radius-full);
+  font-size: var(--chiron-font-size-xs);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.chiron-badge-success {
+  background-color: var(--chiron-success-light);
+  color: var(--chiron-success-dark);
+}
+
+.chiron-badge-warning {
+  background-color: var(--chiron-warning-light);
+  color: var(--chiron-warning-dark);
+}
+
+.chiron-badge-error {
+  background-color: var(--chiron-error-light);
+  color: var(--chiron-error-dark);
+}
+
+.chiron-badge-info {
+  background-color: var(--chiron-info-light);
+  color: var(--chiron-info-dark);
+}
+
+.chiron-badge-neutral {
+  background-color: var(--chiron-gray-100);
+  color: var(--chiron-gray-700);
+}
+
+/* Loading Spinner */
+.chiron-spinner {
+  border: 3px solid var(--chiron-gray-200);
+  border-top: 3px solid var(--chiron-primary);
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  animation: spin 1s linear infinite;
+}
+
+.chiron-spinner-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+
+.chiron-spinner-lg {
+  width: 3rem;
+  height: 3rem;
+  border-width: 4px;
+}
+
+/* Gradient Backgrounds */
+.chiron-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.chiron-gradient-primary {
+  background: linear-gradient(135deg, var(--chiron-primary) 0%, var(--chiron-primary-dark) 100%);
+}
+
+.chiron-gradient-secondary {
+  background: linear-gradient(135deg, var(--chiron-secondary) 0%, var(--chiron-gray-600) 100%);
+}
+
+.chiron-gradient-success {
+  background: linear-gradient(135deg, var(--chiron-success) 0%, var(--chiron-success-dark) 100%);
+}
+
+.chiron-gradient-warning {
+  background: linear-gradient(135deg, var(--chiron-warning) 0%, var(--chiron-warning-dark) 100%);
+}
+
+.chiron-gradient-error {
+  background: linear-gradient(135deg, var(--chiron-error) 0%, var(--chiron-error-dark) 100%);
+}
+
+/* Glass Effect */
+.chiron-glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.chiron-glass-dark {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--chiron-primary) var(--chiron-gray-100);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--chiron-gray-100);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--chiron-primary), var(--chiron-primary-dark));
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--chiron-primary-dark), var(--chiron-primary));
+}
+
+/* Dividers */
+.chiron-divider {
+  border: none;
+  height: 1px;
+  background-color: var(--chiron-gray-200);
+  margin: var(--chiron-spacing-lg) 0;
+}
+
+.chiron-divider-vertical {
+  width: 1px;
+  height: auto;
+  background-color: var(--chiron-gray-200);
+  margin: 0 var(--chiron-spacing-lg);
+}
+
+/* Tooltips */
+.chiron-tooltip {
+  position: relative;
+  cursor: help;
+}
+
+.chiron-tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--chiron-spacing-sm) var(--chiron-spacing-md);
+  background-color: var(--chiron-gray-900);
+  color: white;
+  font-size: var(--chiron-font-size-xs);
+  border-radius: var(--chiron-radius-md);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--chiron-transition-fast);
+  z-index: var(--chiron-z-tooltip);
+}
+
+.chiron-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--chiron-gray-900);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--chiron-transition-fast);
+}
+
+.chiron-tooltip:hover::before,
+.chiron-tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Alerts */
+.chiron-alert {
+  padding: var(--chiron-spacing-md);
+  border-radius: var(--chiron-radius-lg);
+  border: 1px solid transparent;
+  margin-bottom: var(--chiron-spacing-lg);
+}
+
+.chiron-alert-success {
+  background-color: var(--chiron-success-light);
+  border-color: var(--chiron-success);
+  color: var(--chiron-success-dark);
+}
+
+.chiron-alert-warning {
+  background-color: var(--chiron-warning-light);
+  border-color: var(--chiron-warning);
+  color: var(--chiron-warning-dark);
+}
+
+.chiron-alert-error {
+  background-color: var(--chiron-error-light);
+  border-color: var(--chiron-error);
+  color: var(--chiron-error-dark);
+}
+
+.chiron-alert-info {
+  background-color: var(--chiron-info-light);
+  border-color: var(--chiron-info);
+  color: var(--chiron-info-dark);
+}
+
+/* Progress Bars */
+.chiron-progress {
+  width: 100%;
+  height: 8px;
+  background-color: var(--chiron-gray-200);
+  border-radius: var(--chiron-radius-full);
+  overflow: hidden;
+}
+
+.chiron-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--chiron-primary) 0%, var(--chiron-primary-dark) 100%);
+  border-radius: var(--chiron-radius-full);
+  transition: width var(--chiron-transition-slow);
+}
+
+.chiron-progress-bar-success {
+  background: linear-gradient(90deg, var(--chiron-success) 0%, var(--chiron-success-dark) 100%);
+}
+
+.chiron-progress-bar-warning {
+  background: linear-gradient(90deg, var(--chiron-warning) 0%, var(--chiron-warning-dark) 100%);
+}
+
+.chiron-progress-bar-error {
+  background: linear-gradient(90deg, var(--chiron-error) 0%, var(--chiron-error-dark) 100%);
+}
+
+/* Avatar */
+.chiron-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--chiron-gray-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--chiron-text-dark);
+  overflow: hidden;
+}
+
+.chiron-avatar-sm {
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--chiron-font-size-xs);
+}
+
+.chiron-avatar-lg {
+  width: 3rem;
+  height: 3rem;
+  font-size: var(--chiron-font-size-lg);
+}
+
+.chiron-avatar-xl {
+  width: 4rem;
+  height: 4rem;
+  font-size: var(--chiron-font-size-xl);
+}
+
+.chiron-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Status Indicators */
+.chiron-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: var(--chiron-spacing-xs);
+}
+
+.chiron-status-online {
+  background-color: var(--chiron-success);
+}
+
+.chiron-status-busy {
+  background-color: var(--chiron-error);
+}
+
+.chiron-status-away {
+  background-color: var(--chiron-warning);
+}
+
+.chiron-status-offline {
+  background-color: var(--chiron-gray-400);
+}
+
+/* Breadcrumbs */
+.chiron-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--chiron-spacing-sm);
+  font-size: var(--chiron-font-size-sm);
+  color: var(--chiron-text-light);
+}
+
+.chiron-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--chiron-spacing-sm);
+}
+
+.chiron-breadcrumb-item:not(:last-child)::after {
+  content: '/';
+  color: var(--chiron-gray-400);
+}
+
+.chiron-breadcrumb-link {
+  color: var(--chiron-primary);
+  text-decoration: none;
+  transition: color var(--chiron-transition-fast);
+}
+
+.chiron-breadcrumb-link:hover {
+  color: var(--chiron-primary-dark);
+}
+
+/* Layout Utilities */
+.chiron-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--chiron-spacing-md);
+}
+
+.chiron-grid {
+  display: grid;
+  gap: var(--chiron-spacing-lg);
+}
+
+.chiron-flex {
+  display: flex;
+  gap: var(--chiron-spacing-md);
+}
+
+.chiron-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chiron-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

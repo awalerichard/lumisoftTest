@@ -1,0 +1,307 @@
+/* Form Components */
+
+.chiron-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--chiron-gray-300);
+  border-radius: var(--chiron-radius-lg);
+  font-size: var(--chiron-font-size-sm);
+  transition: all var(--chiron-transition-fast);
+  background-color: var(--chiron-surface);
+  color: var(--chiron-text);
+  font-family: inherit;
+}
+
+.chiron-input:focus {
+  outline: none;
+  border-color: var(--chiron-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.chiron-input:focus-visible {
+  outline: 2px solid var(--chiron-primary);
+  outline-offset: 2px;
+}
+
+.chiron-input:disabled {
+  background-color: var(--chiron-gray-50);
+  color: var(--chiron-gray-400);
+  cursor: not-allowed;
+}
+
+.chiron-input::placeholder {
+  color: var(--chiron-gray-400);
+}
+
+/* Input Variants */
+.chiron-input-error {
+  border-color: var(--chiron-error);
+}
+
+.chiron-input-error:focus {
+  border-color: var(--chiron-error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.chiron-input-success {
+  border-color: var(--chiron-success);
+}
+
+.chiron-input-success:focus {
+  border-color: var(--chiron-success);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+/* Input Sizes */
+.chiron-input-sm {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--chiron-font-size-xs);
+}
+
+.chiron-input-lg {
+  padding: 1rem 1.25rem;
+  font-size: var(--chiron-font-size-lg);
+}
+
+/* Textarea */
+.chiron-textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* Select */
+.chiron-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+/* Checkbox and Radio */
+.chiron-checkbox,
+.chiron-radio {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--chiron-gray-300);
+  border-radius: var(--chiron-radius-sm);
+  background-color: var(--chiron-surface);
+  cursor: pointer;
+  transition: all var(--chiron-transition-fast);
+  position: relative;
+  margin-right: var(--chiron-spacing-sm);
+}
+
+.chiron-radio {
+  border-radius: 50%;
+}
+
+.chiron-checkbox:checked,
+.chiron-radio:checked {
+  background-color: var(--chiron-primary);
+  border-color: var(--chiron-primary);
+}
+
+.chiron-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.chiron-radio:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+/* Form Groups */
+.chiron-form-group {
+  margin-bottom: var(--chiron-spacing-lg);
+}
+
+.chiron-form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* Labels */
+.chiron-label {
+  display: block;
+  font-size: var(--chiron-font-size-sm);
+  font-weight: 600;
+  color: var(--chiron-text-dark);
+  margin-bottom: var(--chiron-spacing-sm);
+}
+
+.chiron-label-required::after {
+  content: '*';
+  color: var(--chiron-error);
+  margin-left: var(--chiron-spacing-xs);
+}
+
+/* Help Text */
+.chiron-help-text {
+  font-size: var(--chiron-font-size-xs);
+  color: var(--chiron-text-light);
+  margin-top: var(--chiron-spacing-xs);
+}
+
+.chiron-error-text {
+  font-size: var(--chiron-font-size-xs);
+  color: var(--chiron-error);
+  margin-top: var(--chiron-spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--chiron-spacing-xs);
+}
+
+.chiron-success-text {
+  font-size: var(--chiron-font-size-xs);
+  color: var(--chiron-success);
+  margin-top: var(--chiron-spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--chiron-spacing-xs);
+}
+
+/* Input Groups */
+.chiron-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.chiron-input-group .chiron-input {
+  border-radius: 0;
+  margin: 0;
+}
+
+.chiron-input-group .chiron-input:first-child {
+  border-radius: var(--chiron-radius-lg) 0 0 var(--chiron-radius-lg);
+}
+
+.chiron-input-group .chiron-input:last-child {
+  border-radius: 0 var(--chiron-radius-lg) var(--chiron-radius-lg) 0;
+}
+
+.chiron-input-addon {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  background-color: var(--chiron-gray-50);
+  border: 2px solid var(--chiron-gray-300);
+  border-left: 0;
+  color: var(--chiron-gray-600);
+  font-size: var(--chiron-font-size-sm);
+}
+
+.chiron-input-addon:first-child {
+  border-left: 2px solid var(--chiron-gray-300);
+  border-right: 0;
+  border-radius: var(--chiron-radius-lg) 0 0 var(--chiron-radius-lg);
+}
+
+.chiron-input-addon:last-child {
+  border-radius: 0 var(--chiron-radius-lg) var(--chiron-radius-lg) 0;
+}
+
+/* Search Input */
+.chiron-search {
+  position: relative;
+}
+
+.chiron-search-input {
+  padding-left: 2.5rem;
+}
+
+.chiron-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--chiron-gray-400);
+  pointer-events: none;
+}
+
+/* File Input */
+.chiron-file-input {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.chiron-file-input input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chiron-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chiron-spacing-sm);
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--chiron-gray-300);
+  border-radius: var(--chiron-radius-lg);
+  background-color: var(--chiron-gray-50);
+  color: var(--chiron-text);
+  cursor: pointer;
+  transition: all var(--chiron-transition-fast);
+}
+
+.chiron-file-label:hover {
+  border-color: var(--chiron-primary);
+  background-color: var(--chiron-light);
+}
+
+/* Range Input */
+.chiron-range {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--chiron-gray-200);
+  outline: none;
+}
+
+.chiron-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--chiron-primary);
+  cursor: pointer;
+  transition: all var(--chiron-transition-fast);
+}
+
+.chiron-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.chiron-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--chiron-primary);
+  cursor: pointer;
+  border: none;
+}

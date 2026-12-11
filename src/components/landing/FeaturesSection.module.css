@@ -1,0 +1,172 @@
+/* FeaturesSection.module.css */
+
+.section {
+  position: relative;
+  background-color: #ffffff;
+  padding-block: clamp(4.5rem, 10vw, 7rem);
+  color: #04043d;
+}
+
+.container {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 2.5rem);
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+.header {
+  display: grid;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.kicker {
+  justify-self: center;
+  border-radius: 999px;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  background: rgba(4, 4, 61, 0.08);
+  border: 1px solid rgba(4, 4, 61, 0.18);
+  color: #04043d;
+}
+
+.title {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  max-width: 42rem;
+  margin-inline: auto;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+.secondaryLink {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #7b1627;
+  text-decoration: none;
+}
+
+.secondaryLink:hover,
+.secondaryLink:focus-visible {
+  color: #af152f;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(4, 4, 61, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(175, 21, 47, 0.25);
+  box-shadow: 0 30px 55px -45px rgba(4, 4, 61, 0.2);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 0.85rem;
+  background: rgba(4, 4, 61, 0.08);
+  color: #7b1627;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cardDescription {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #6b7280;
+}
+
+.cardFooter {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #af152f;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cardFooter svg {
+  height: 1.1rem;
+  width: 1.1rem;
+}
+
+:global([data-theme='dark']) .section {
+  background-color: #0b1220;
+  color: #f8fafc;
+}
+
+:global([data-theme='dark']) .kicker {
+  background: rgba(148, 163, 184, 0.16);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #e2e8f0;
+}
+
+:global([data-theme='dark']) .subtitle,
+:global([data-theme='dark']) .cardDescription {
+  color: #cbd5f5;
+}
+
+:global([data-theme='dark']) .secondaryLink {
+  color: #f472b6;
+}
+
+:global([data-theme='dark']) .card {
+  border-color: rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+:global([data-theme='dark']) .icon {
+  background: rgba(148, 163, 184, 0.18);
+  color: #f472b6;
+}
+
+:global([data-theme='dark']) .cardFooter {
+  color: #f472b6;
+}

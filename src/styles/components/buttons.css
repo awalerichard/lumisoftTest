@@ -1,0 +1,213 @@
+/* Button Components */
+
+.chiron-button {
+  background-color: var(--chiron-primary);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--chiron-radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--chiron-transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: var(--chiron-font-size-sm);
+  line-height: 1.25;
+  min-height: 2.5rem;
+  justify-content: center;
+}
+
+.chiron-button:hover {
+  background-color: var(--chiron-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+.chiron-button:active {
+  transform: translateY(0);
+}
+
+.chiron-button:focus-visible {
+  outline: 2px solid var(--chiron-primary);
+  outline-offset: 2px;
+}
+
+.chiron-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button Variants */
+.chiron-btn-primary {
+  background: linear-gradient(135deg, var(--chiron-primary) 0%, var(--chiron-primary-dark) 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--chiron-radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: all var(--chiron-transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: var(--chiron-font-size-sm);
+  box-shadow: var(--chiron-shadow-md);
+}
+
+.chiron-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--chiron-shadow-xl);
+}
+
+.chiron-btn-secondary {
+  background-color: white;
+  color: var(--chiron-primary);
+  border: 2px solid var(--chiron-primary);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--chiron-radius-lg);
+  cursor: pointer;
+  transition: all var(--chiron-transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: var(--chiron-font-size-sm);
+}
+
+.chiron-btn-secondary:hover {
+  background-color: var(--chiron-primary);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.chiron-button-secondary {
+  background-color: white;
+  color: var(--chiron-primary);
+  border: 2px solid var(--chiron-primary);
+}
+
+.chiron-button-secondary:hover {
+  background-color: var(--chiron-primary);
+  color: white;
+}
+
+/* Button Sizes */
+.chiron-button-sm {
+  padding: 0.5rem 1rem;
+  font-size: var(--chiron-font-size-xs);
+  min-height: 2rem;
+}
+
+.chiron-button-lg {
+  padding: 1rem 2rem;
+  font-size: var(--chiron-font-size-lg);
+  min-height: 3rem;
+}
+
+.chiron-button-xl {
+  padding: 1.25rem 2.5rem;
+  font-size: var(--chiron-font-size-xl);
+  min-height: 3.5rem;
+}
+
+/* Button States */
+.chiron-button-loading {
+  position: relative;
+  color: transparent;
+}
+
+.chiron-button-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Icon Buttons */
+.chiron-button-icon {
+  padding: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--chiron-radius-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chiron-button-icon-sm {
+  padding: 0.25rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.chiron-button-icon-lg {
+  padding: 0.75rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Floating Action Button */
+.chiron-fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--chiron-primary) 0%, var(--chiron-primary-dark) 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: var(--chiron-shadow-lg);
+  transition: all var(--chiron-transition-normal);
+  z-index: var(--chiron-z-fixed);
+}
+
+.chiron-fab:hover {
+  transform: scale(1.1);
+  box-shadow: var(--chiron-shadow-xl);
+}
+
+/* Button Groups */
+.chiron-button-group {
+  display: inline-flex;
+  border-radius: var(--chiron-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--chiron-shadow-sm);
+}
+
+.chiron-button-group .chiron-button {
+  border-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0;
+}
+
+.chiron-button-group .chiron-button:first-child {
+  border-left: none;
+  border-radius: var(--chiron-radius-lg) 0 0 var(--chiron-radius-lg);
+}
+
+.chiron-button-group .chiron-button:last-child {
+  border-radius: 0 var(--chiron-radius-lg) var(--chiron-radius-lg) 0;
+}
+
+.chiron-button-group .chiron-button:only-child {
+  border-radius: var(--chiron-radius-lg);
+}

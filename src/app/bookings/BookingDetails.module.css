@@ -1,0 +1,217 @@
+.page {
+  min-height: 100vh;
+  padding: 2rem 1.5rem 3rem;
+  background: #ffffff;
+}
+
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(4, 4, 61, 0.12);
+  border: 1px solid rgba(4, 4, 61, 0.12);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pageLabel {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #04043d;
+}
+
+.meta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statusBadge[data-variant='confirmed'] {
+  background: rgba(34, 197, 94, 0.1);
+  color: #0f9d58;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.statusBadge[data-variant='pending'] {
+  background: rgba(249, 115, 22, 0.1);
+  color: #c2410c;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+}
+
+.statusBadge[data-variant='cancelled'] {
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(4, 4, 61, 0.1);
+  background: rgba(4, 4, 61, 0.02);
+}
+
+.cardTitle {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.cardValue {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #04043d;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.8rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.primary {
+  background: linear-gradient(90deg, #04043d 0%, #04043d 25%, #7b1627 65%, #af152f 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(4, 4, 61, 0.35);
+}
+
+.secondary {
+  color: #04043d;
+  border-color: rgba(4, 4, 61, 0.2);
+  background: transparent;
+}
+
+.secondary:hover {
+  border-color: rgba(175, 21, 47, 0.4);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #04043d;
+  margin-bottom: 0.5rem;
+}
+
+.emptySubtitle {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+:global([data-theme='dark']) .page {
+  background: #0b1220;
+}
+
+:global([data-theme='dark']) .wrapper {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+:global([data-theme='dark']) .pageLabel,
+:global([data-theme='dark']) .meta,
+:global([data-theme='dark']) .cardTitle,
+:global([data-theme='dark']) .emptySubtitle {
+  color: #cbd5f5;
+}
+
+:global([data-theme='dark']) .title,
+:global([data-theme='dark']) .cardValue,
+:global([data-theme='dark']) .emptyTitle {
+  color: #f8fafc;
+}
+
+:global([data-theme='dark']) .card {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+:global([data-theme='dark']) .secondary {
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .sectionGrid {
+    grid-template-columns: 1fr;
+  }
+}

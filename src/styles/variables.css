@@ -1,0 +1,109 @@
+/* Custom CSS Variables */
+:root {
+  /* Primary Colors */
+  --chiron-primary: #2563eb;
+  --chiron-primary-dark: #1d4ed8;
+  --chiron-primary-light: #3b82f6;
+  --chiron-light: #dbeafe;
+  
+  /* Secondary Colors */
+  --chiron-secondary: #64748b;
+  --chiron-secondary-dark: #475569;
+  --chiron-secondary-light: #94a3b8;
+  
+  /* Status Colors */
+  --chiron-success: #22c55e;
+  --chiron-success-dark: #16a34a;
+  --chiron-success-light: #dcfce7;
+  
+  --chiron-warning: #f59e0b;
+  --chiron-warning-dark: #d97706;
+  --chiron-warning-light: #fef3c7;
+  
+  --chiron-error: #ef4444;
+  --chiron-error-dark: #dc2626;
+  --chiron-error-light: #fecaca;
+  
+  --chiron-info: #3b82f6;
+  --chiron-info-dark: #2563eb;
+  --chiron-info-light: #dbeafe;
+  
+  /* Neutral Colors */
+  --chiron-gray-50: #f9fafb;
+  --chiron-gray-100: #f3f4f6;
+  --chiron-gray-200: #e5e7eb;
+  --chiron-gray-300: #d1d5db;
+  --chiron-gray-400: #9ca3af;
+  --chiron-gray-500: #6b7280;
+  --chiron-gray-600: #4b5563;
+  --chiron-gray-700: #374151;
+  --chiron-gray-800: #1f2937;
+  --chiron-gray-900: #111827;
+  
+  /* Background Colors */
+  --chiron-bg: #f8fafc;
+  --chiron-bg-dark: #0f172a;
+  --chiron-surface: #ffffff;
+  --chiron-surface-dark: #1e293b;
+  
+  /* Text Colors */
+  --chiron-text: #1f2937;
+  --chiron-text-light: #6b7280;
+  --chiron-text-dark: #111827;
+  
+  /* Spacing */
+  --chiron-spacing-xs: 0.25rem;
+  --chiron-spacing-sm: 0.5rem;
+  --chiron-spacing-md: 1rem;
+  --chiron-spacing-lg: 1.5rem;
+  --chiron-spacing-xl: 2rem;
+  --chiron-spacing-2xl: 3rem;
+  
+  /* Border Radius */
+  --chiron-radius-sm: 0.25rem;
+  --chiron-radius-md: 0.5rem;
+  --chiron-radius-lg: 0.75rem;
+  --chiron-radius-xl: 1rem;
+  --chiron-radius-2xl: 1.5rem;
+  --chiron-radius-full: 9999px;
+  
+  /* Shadows */
+  --chiron-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --chiron-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --chiron-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --chiron-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Transitions */
+  --chiron-transition-fast: 0.2s ease;
+  --chiron-transition-normal: 0.3s ease;
+  --chiron-transition-slow: 0.5s ease;
+  
+  /* Typography */
+  --chiron-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --chiron-font-size-xs: 0.75rem;
+  --chiron-font-size-sm: 0.875rem;
+  --chiron-font-size-md: 1rem;
+  --chiron-font-size-lg: 1.125rem;
+  --chiron-font-size-xl: 1.25rem;
+  --chiron-font-size-2xl: 1.5rem;
+  --chiron-font-size-3xl: 1.875rem;
+  --chiron-font-size-4xl: 2.25rem;
+  
+  /* Z-index layers */
+  --chiron-z-dropdown: 1000;
+  --chiron-z-sticky: 1020;
+  --chiron-z-fixed: 1030;
+  --chiron-z-modal: 1040;
+  --chiron-z-popover: 1050;
+  --chiron-z-tooltip: 1060;
+}
+
+/* Dark mode variables (for future use) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chiron-bg: var(--chiron-bg-dark);
+    --chiron-surface: var(--chiron-surface-dark);
+    --chiron-text: #f9fafb;
+    --chiron-text-light: #d1d5db;
+  }
+}
