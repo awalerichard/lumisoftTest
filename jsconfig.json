@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     },
@@ -17,8 +16,5 @@
     "**/*.tsx",
     ".next/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules",
-    "src/lib/mcpClient 2.ts"
-  ]
+  "exclude": ["node_modules", "src/lib/mcpClient 2.ts"]
 }

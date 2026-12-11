@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { getAccessToken } from "../../lib/supabaseClient";
-import styles from "./ReservationsTable.module.css";
 import { useTheme } from "../../contexts";
+import styles from "./ReservationsTable.module.css";
+
 // fetch() that automatically attaches the login token
 async function authedFetch(url, options = {}) {
   const token = await getAccessToken();
@@ -24,13 +25,30 @@ async function readError(res) {
   return body.message || `Request failed (${res.status})`;
 }
 
+// Today's date in the browser's own time zone, as YYYY-MM-DD
+function todayLocal() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+}
+
+const emptyForm = () => ({
+  mode: "add",
+  guest_name: "",
+  guest_phone: "",
+  booking_date: "",
+  start_time: "",
+  party_size: 2,
+  notes: "",
+});
+
 export default function ReservationsTable() {
-  const [reservations, setReservations] = useState([]);
   const { theme } = useTheme();
+  const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
-  const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState(null); // null = dialog closed
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null); // { text, isError }
 
@@ -66,9 +84,16 @@ export default function ReservationsTable() {
       )
     : reservations;
 
-  // ----- Edit -----
-  const startEdit = (r) =>
-    setEditing({
+  // ----- Open the dialog -----
+  const startAdd = () => {
+    setNotice(null);
+    setForm(emptyForm());
+  };
+
+  const startEdit = (r) => {
+    setNotice(null);
+    setForm({
+      mode: "edit",
       confirmation_code: r.confirmation_code,
       guest_name: r.guest_name,
       booking_date: r.booking_date || "",
@@ -76,19 +101,37 @@ export default function ReservationsTable() {
       party_size: r.party_size,
       notes: r.notes === "no" ? "" : r.notes || "",
     });
+  };
 
-  const saveEdit = async (e) => {
+  // ----- Save (add or edit) -----
+  const submitForm = async (e) => {
     e.preventDefault();
+    const isAdd = form.mode === "add";
     setBusy(true);
     setNotice(null);
     try {
-      const res = await authedFetch(
-        `/api/admin/reservations/${encodeURIComponent(editing.confirmation_code)}`,
-        { method: "PATCH", body: JSON.stringify(editing) },
-      );
+      const url = isAdd
+        ? "/api/admin/reservations"
+        : `/api/admin/reservations/${encodeURIComponent(form.confirmation_code)}`;
+
+      const res = await authedFetch(url, {
+        method: isAdd ? "POST" : "PATCH",
+        body: JSON.stringify(form),
+      });
       if (!res.ok) throw new Error(await readError(res));
-      setEditing(null);
-      setNotice({ text: "Reservation updated.", isError: false });
+
+      const json = await res.json().catch(() => ({}));
+      const code =
+        json.result?.confirmation_code ||
+        json.result?.reservation?.confirmation_code;
+
+      setForm(null);
+      setNotice({
+        text: isAdd
+          ? `Reservation created${code ? ` (code ${code})` : ""}.`
+          : "Reservation updated.",
+        isError: false,
+      });
       await load(true);
     } catch (err) {
       setNotice({ text: err.message, isError: true });
@@ -124,6 +167,8 @@ export default function ReservationsTable() {
   if (error)
     return <p className={styles.error}>Could not load reservations: {error}</p>;
 
+  const isAdd = form?.mode === "add";
+
   return (
     <section>
       <div className={styles.toolbar}>
@@ -143,6 +188,13 @@ export default function ReservationsTable() {
           disabled={busy}
         >
           Refresh
+        </button>
+        <button
+          className={`${styles.btn} ${styles.btnPrimary}`}
+          onClick={startAdd}
+          disabled={busy}
+        >
+          + Add reservation
         </button>
       </div>
 
@@ -214,34 +266,60 @@ export default function ReservationsTable() {
         </div>
       )}
 
-      {editing && (
-        <div
-          className={styles.overlay}
-          onClick={() => !busy && setEditing(null)}
-        >
+      {form && (
+        <div className={styles.overlay} onClick={() => !busy && setForm(null)}>
           <form
             className={`${styles.modal} ${theme === "dark" ? styles.modalDark : styles.modalLight}`}
             onClick={(e) => e.stopPropagation()}
-            onSubmit={saveEdit}
+            onSubmit={submitForm}
           >
-            <h3>Edit reservation {editing.confirmation_code}</h3>
+            <h3>
+              {isAdd
+                ? "New reservation"
+                : `Edit reservation ${form.confirmation_code}`}
+            </h3>
 
             <label className={styles.field}>
               Guest name
-              <input type="text" value={editing.guest_name} disabled />
-              <div className={styles.hint}>
-                Used to identify the booking, so it can’t be changed here.
-              </div>
+              <input
+                type="text"
+                required
+                value={form.guest_name}
+                disabled={!isAdd}
+                onChange={(e) =>
+                  setForm({ ...form, guest_name: e.target.value })
+                }
+              />
+              {!isAdd && (
+                <div className={styles.hint}>
+                  Used to identify the booking, so it can’t be changed here.
+                </div>
+              )}
             </label>
+
+            {isAdd && (
+              <label className={styles.field}>
+                Phone
+                <input
+                  type="tel"
+                  required
+                  value={form.guest_phone}
+                  onChange={(e) =>
+                    setForm({ ...form, guest_phone: e.target.value })
+                  }
+                />
+              </label>
+            )}
 
             <label className={styles.field}>
               Date
               <input
                 type="date"
                 required
-                value={editing.booking_date}
+                min={isAdd ? todayLocal() : undefined}
+                value={form.booking_date}
                 onChange={(e) =>
-                  setEditing({ ...editing, booking_date: e.target.value })
+                  setForm({ ...form, booking_date: e.target.value })
                 }
               />
             </label>
@@ -251,9 +329,9 @@ export default function ReservationsTable() {
               <input
                 type="time"
                 required
-                value={editing.start_time}
+                value={form.start_time}
                 onChange={(e) =>
-                  setEditing({ ...editing, start_time: e.target.value })
+                  setForm({ ...form, start_time: e.target.value })
                 }
               />
             </label>
@@ -265,9 +343,9 @@ export default function ReservationsTable() {
                 min="1"
                 step="1"
                 required
-                value={editing.party_size}
+                value={form.party_size}
                 onChange={(e) =>
-                  setEditing({ ...editing, party_size: e.target.value })
+                  setForm({ ...form, party_size: e.target.value })
                 }
               />
             </label>
@@ -276,10 +354,8 @@ export default function ReservationsTable() {
               Notes
               <textarea
                 rows={3}
-                value={editing.notes}
-                onChange={(e) =>
-                  setEditing({ ...editing, notes: e.target.value })
-                }
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
               />
             </label>
 
@@ -287,7 +363,7 @@ export default function ReservationsTable() {
               <button
                 type="button"
                 className={styles.btn}
-                onClick={() => setEditing(null)}
+                onClick={() => setForm(null)}
                 disabled={busy}
               >
                 Cancel
@@ -297,7 +373,11 @@ export default function ReservationsTable() {
                 className={`${styles.btn} ${styles.btnPrimary}`}
                 disabled={busy}
               >
-                {busy ? "Saving…" : "Save changes"}
+                {busy
+                  ? "Saving…"
+                  : isAdd
+                    ? "Create reservation"
+                    : "Save changes"}
               </button>
             </div>
           </form>

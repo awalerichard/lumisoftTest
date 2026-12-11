@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useLocale } from "../../contexts/LocaleContext";
 import styles from "./MessageViewer.module.css";
-
+import { getAccessToken } from "../../lib/supabaseClient";
 /**
  * MessageViewer Component
  * Displays live SMS and WhatsApp messages with conversation threading
@@ -53,7 +53,11 @@ export default function MessageViewer({
         params.append("search", searchQuery);
       }
 
-      const response = await fetch(`/api/messages?${params}`);
+      const token = await getAccessToken();
+      const response = await fetch(`/api/messages?${params}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        cache: "no-store",
+      });
       const data = await response.json();
 
       if (data.success) {

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorizeDashboardRequest } from "../../../../../lib/server/dashboard-auth";
 
-// Same rule your dashboard page uses for settings access
 const canManage = (role) =>
   ["owner", "admin"].includes(String(role || "").toLowerCase());
 
@@ -16,7 +15,6 @@ export async function PATCH(request, { params }) {
   const body = await request.json().catch(() => ({}));
   const { guest_name, booking_date, start_time, party_size, notes } = body;
 
-  // Validate the same way your edge function does
   if (!guest_name || !String(guest_name).trim()) {
     return NextResponse.json(
       { message: "Guest name is required" },
@@ -46,6 +44,7 @@ export async function PATCH(request, { params }) {
   const cleanNotes = String(notes ?? "").trim();
 
   const { data, error } = await access.service.rpc("modify_reservation", {
+    p_restaurant_id: access.restaurantId,
     p_confirmation_code: String(code).trim(),
     p_guest_name: String(guest_name).trim(),
     p_booking_date: booking_date,
@@ -56,8 +55,13 @@ export async function PATCH(request, { params }) {
 
   if (error) {
     console.error("modify_reservation error:", error);
+    if (error.code === "P0001") {
+      return NextResponse.json({ message: error.message }, { status: 400 });
+    }
+    const detail =
+      process.env.NODE_ENV !== "production" ? ` (${error.message})` : "";
     return NextResponse.json(
-      { message: "Unable to update reservation" },
+      { message: `Unable to update reservation${detail}` },
       { status: 500 },
     );
   }
@@ -80,11 +84,11 @@ export async function DELETE(request, { params }) {
 
   const { code } = await params;
 
-  // Make sure exactly one booking matches before deleting anything
   const { data: matches, error: findError } = await access.service
     .from("reservations")
     .select("id")
-    .eq("confirmation_code", code);
+    .eq("confirmation_code", code)
+    .eq("restaurant_id", access.restaurantId);
 
   if (findError) {
     console.error("Delete lookup error:", findError);
